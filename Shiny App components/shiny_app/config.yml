@@ -1,0 +1,65 @@
+app:
+  title: "Image21 Breast Cancer H&E Patch Classifier"
+  subtitle: "Research and education prototype — not for clinical diagnosis"
+  default_model: "EfficientNetB0"
+  gradcam_models:
+    - "EfficientNetB0"
+    - "Simple CNN"
+    - "Deeper CNN"
+
+evaluation:
+  split_label: "Held-out test set export (full in-scope patch corpus; seed 42, stratified 70/15/15)"
+  metrics_note: >
+    Metrics must be interpreted according to the evaluation split used.
+    Do not mix results from different exports or curated subsets without clear labelling.
+
+models_comparison:
+  - model: "ResNet18"
+    accuracy: 0.8865
+    macro_f1: 0.8796
+    notes: "Highest reported numerical performance"
+  - model: "EfficientNetB0"
+    accuracy: 0.8757
+    macro_f1: 0.8686
+    notes: "Default Shiny model; integrated with live inference and Grad-CAM"
+  - model: "Deeper CNN"
+    accuracy: 0.8510
+    macro_f1: 0.8430
+    notes: "Strong scratch-trained CNN"
+  - model: "DenseNet121"
+    accuracy: 0.8286
+    macro_f1: 0.8110
+    notes: "Higher capacity did not improve performance"
+  - model: "Simple CNN"
+    accuracy: 0.8230
+    macro_f1: null
+    notes: "Baseline model"
+
+text:
+  disclaimer: >
+    This app is for research and education only. It is not a diagnostic device
+    and should not be used for clinical decision-making. Model output scores are
+    not calibrated diagnostic probabilities.
+  softmax_note: "Softmax scores are not calibrated diagnostic probabilities."
+  resnet_efficientnet_note: >
+    ResNet18 achieved the highest reported test accuracy, while EfficientNetB0
+    was selected as the default application model because it provided a strong
+    performance–deployment trade-off and was directly integrated into the live
+    Shiny inference and Grad-CAM workflow.
+  reference_cases_note: >
+    Reference cases are labelled internal examples used to demonstrate model
+    behaviour. They are not external validation cases and should not be
+    interpreted as evidence of clinical performance.
+  gradcam_explanation: >
+    Grad-CAM highlights image regions that influenced the selected model output.
+    It is useful for checking whether the model focuses on tissue regions rather
+    than background or artefact. It does not prove that the model has learned a
+    biologically valid mechanism.
+  gradcam_unavailable: >
+    Grad-CAM is currently available only for the EfficientNetB0 workflow in this app.
+  model_ranking_note: >
+    The model ranking did not simply follow architecture size. ResNet18 achieved
+    the strongest reported test result, EfficientNetB0 followed closely, and
+    DenseNet121 underperformed despite its higher capacity. This suggests that
+    architecture design, transfer-learning strategy, preprocessing and dataset fit
+    mattered more than raw model complexity alone.
